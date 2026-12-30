@@ -1,0 +1,18 @@
+{
+  "name": "Deutsch Studio — Alemán A1–A2",
+  "short_name": "Deutsch A1-A2",
+  "description": "Sistema personal móvil de estudio de alemán A1–A2 con ruta ordenada, flashcards SRS, guías de gramática, ejercicios, listening y prompts IA.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

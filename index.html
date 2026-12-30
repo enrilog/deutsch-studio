@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Deutsch" />
+  <title>Deutsch — Curso Personal A1–A2</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar (macOS / iPadOS Style) -->
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-header">
+        <div class="app-badge-flag" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="sidebar-title">Deutsch</div>
+          <div class="sidebar-sub">A1 – A2 · Personal</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button class="side-item active" data-tab="hoy">
+          <span class="side-ico" data-ico="compass"></span>
+          <span>Hoy</span>
+        </button>
+        <button class="side-item" data-tab="categorias">
+          <span class="side-ico" data-ico="layers"></span>
+          <span>Categorías</span>
+        </button>
+        <button class="side-item" data-tab="flashcards">
+          <span class="side-ico" data-ico="cards"></span>
+          <span>Flashcards</span>
+          <span class="ios-badge" id="sideDueBadge"></span>
+        </button>
+        <button class="side-item" data-tab="ejercicios">
+          <span class="side-ico" data-ico="checklist"></span>
+          <span>Práctica</span>
+        </button>
+        <button class="side-item" data-tab="prompts">
+          <span class="side-ico" data-ico="waveform"></span>
+          <span>Voz e IA</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer" id="sideProgressCard"></div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- iOS Translucent Navigation Bar -->
+      <header class="ios-navbar" id="iosNavbar">
+        <div class="navbar-left" id="navbarLeft">
+          <button class="nav-back-btn hidden" id="btnBack" aria-label="Volver">
+            <span data-ico="chevronLeft"></span>
+            <span id="btnBackLabel">Atrás</span>
+          </button>
+        </div>
+        <div class="navbar-center">
+          <span class="navbar-compact-title" id="navbarCompactTitle">Hoy</span>
+        </div>
+        <div class="navbar-right">
+          <button class="nav-icon-btn" id="btnSearch" aria-label="Buscar" title="Buscar">
+            <span data-ico="search"></span>
+          </button>
+          <button class="nav-icon-btn" id="btnProgress" aria-label="Progreso" title="Progreso y respaldo">
+            <span data-ico="chart"></span>
+          </button>
+          <button class="nav-icon-btn" id="btnTheme" aria-label="Tema" title="Cambiar aspecto">
+            <span data-ico="moon"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Viewport -->
+      <main class="content" id="appMain">
+        <div class="loading-state">
+          <div class="ios-spinner"></div>
+          <p>Cargando curso…</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- iPhone 16 Pro Max Native Frosted Tab Bar -->
+    <nav class="ios-tabbar" id="bottomNav" aria-label="Barra de pestañas">
+      <button class="tab-item active" data-tab="hoy">
+        <span class="tab-ico" data-ico="compass"></span>
+        <span>Hoy</span>
+      </button>
+      <button class="tab-item" data-tab="categorias">
+        <span class="tab-ico" data-ico="layers"></span>
+        <span>Categorías</span>
+      </button>
+      <button class="tab-item" data-tab="flashcards">
+        <span class="tab-ico" data-ico="cards"></span>
+        <span>Tarjetas</span>
+        <span class="tab-badge" id="mobileDueBadge"></span>
+      </button>
+      <button class="tab-item" data-tab="ejercicios">
+        <span class="tab-ico" data-ico="checklist"></span>
+        <span>Práctica</span>
+      </button>
+      <button class="tab-item" data-tab="prompts">
+        <span class="tab-ico" data-ico="waveform"></span>
+        <span>Voz e IA</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- iOS Sheet Modal -->
+  <div class="sheet-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="ios-sheet" id="modalSheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="modalTitle"></h2>
+        <button class="sheet-close-btn" id="modalClose" aria-label="Cerrar">Listo</button>
+      </div>
+      <div class="sheet-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- iOS Long-Press Context Menu Overlay -->
+  <div class="ctx-backdrop hidden" id="ctxBackdrop">
+    <div class="ctx-container" id="ctxContainer"></div>
+  </div>
+
+  <!-- Dynamic Island Style Floating Pill Notification -->
+  <div class="ios-pill-toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
