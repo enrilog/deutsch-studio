@@ -539,12 +539,12 @@ async function renderHoy(main) {
       </div>
 
       <div class="btn-row mt-12">
-        <button class="ios-btn ios-btn-primary" style="flex:1;" id="heroStudy">
-          ${ico('book', 18)}<span>Estudiar ahora</span>
+        <button class="ios-btn ios-btn-primary" style="flex:1;white-space:nowrap;" id="heroStudy">
+          ${ico('book', 18)}<span>Estudiar</span>
         </button>
-        <button class="ios-btn ios-btn-green hold-btn" id="heroHoldDone">
+        <button class="ios-btn ios-btn-green hold-btn" style="flex:1.25;white-space:nowrap;" id="heroHoldDone">
           <span class="hold-fill"></span>
-          ${ico('check', 18)}<span>Mantener para dominar</span>
+          ${ico('check', 18)}<span>Mantener · Dominar</span>
         </button>
       </div>
     </section>
@@ -578,11 +578,11 @@ async function renderHoy(main) {
 
     <div class="ios-segmented" role="tablist">
       ${[
-        ['pending', `Pendientes (${units.length - doneUnits})`],
+        ['pending', 'Pend.'],
         ['all', 'Todas'],
         ['A1', 'A1'],
         ['A2', 'A2'],
-        ['done', `Listas (${doneUnits})`],
+        ['done', 'Listas'],
       ].map(([k, lbl]) => `<button class="ios-seg-btn ${ui.hoyFilter === k ? 'active' : ''}" data-hfilter="${k}">${lbl}</button>`).join('')}
     </div>
   `;
